@@ -1,0 +1,101 @@
+{
+  "status": "complete",
+  "trace": [
+    {
+      "tool": "parse",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "validate",
+      "decision": "deterministic",
+      "status": "ok"
+    },
+    {
+      "tool": "plan",
+      "decision": "deterministic",
+      "status": "ok"
+    }
+  ],
+  "state": {
+    "input": {
+      "lines": [
+        "ACTION|Asha|2027-01-05|Send final report",
+        "ACTION||2027-01-08|Review budget",
+        "NOTE|Discuss roadmap",
+        "ACTION|Ravi|tomorrow|Draft design",
+        "ACTION|Asha|2027-01-05|Send final report"
+      ]
+    },
+    "parse": [
+      {
+        "owner": "Asha",
+        "due": "2027-01-05",
+        "task": "Send final report"
+      },
+      {
+        "owner": "",
+        "due": "2027-01-08",
+        "task": "Review budget"
+      },
+      {
+        "owner": "Ravi",
+        "due": "tomorrow",
+        "task": "Draft design"
+      }
+    ],
+    "validate": [
+      {
+        "owner": "Asha",
+        "due": "2027-01-05",
+        "task": "Send final report",
+        "flags": []
+      },
+      {
+        "owner": "",
+        "due": "2027-01-08",
+        "task": "Review budget",
+        "flags": [
+          "missing owner"
+        ]
+      },
+      {
+        "owner": "Ravi",
+        "due": "tomorrow",
+        "task": "Draft design",
+        "flags": [
+          "date needs clarification"
+        ]
+      }
+    ],
+    "plan": {
+      "ready": [
+        {
+          "owner": "Asha",
+          "due": "2027-01-05",
+          "task": "Send final report",
+          "flags": []
+        }
+      ],
+      "clarify": [
+        {
+          "owner": "",
+          "due": "2027-01-08",
+          "task": "Review budget",
+          "flags": [
+            "missing owner"
+          ]
+        },
+        {
+          "owner": "Ravi",
+          "due": "tomorrow",
+          "task": "Draft design",
+          "flags": [
+            "date needs clarification"
+          ]
+        }
+      ],
+      "calendar_events_created": 0
+    }
+  }
+}
